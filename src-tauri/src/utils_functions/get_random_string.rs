@@ -20,7 +20,6 @@ pub fn get_random_string(array:[&str;10]) -> DataString
 
   let last_chr = word_random.chars().nth(word_random.len() - 1)
   .expect("hubo un error al recuperar el ultimo caracter");
-    println!("{first_chr},{word_random}");
 
   DataString {
      word: word_random, 
