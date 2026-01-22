@@ -1,20 +1,12 @@
 import { useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import StartButton from "./components/startButton";
 import MainGame from "./components/gameUI/mainGame";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-
   const [gameStart,setGameStart] = useState(false)
 
-  const [name, setName] = useState("");
   const style_word = "p-2 text-white uppercase font-bold text-4xl";
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
 
   return (
     <main className="flex flex-col justify-evenly items-center h-screen">
