@@ -5,8 +5,6 @@ import { Ref, use, useEffect, useRef, useState } from "react"
 export default function WordTake() {
   const [word,setWord] = useState({word:'',first_char:'',last_char:''});
 
-  const [saveCorrectChar,setCorrectChar] = useState("");
-
   const [input_player,setInput_player] = useState([])
   const {word:word_to_find,first_char,last_char} = word;
 
@@ -29,11 +27,13 @@ export default function WordTake() {
     obtainValue()
   },[]);
 
-  const missedWords = word_to_find.split('').map((char,index) =>{
+  let missedWords = word_to_find.split('').map((char,index) =>{
     if (char == word_to_find[0]) return
     if (char == word_to_find[word_to_find.length - 1] && index == word_to_find.length - 1) return 
     return "_"
   }).join(' ');
+
+  const [saveCorrectChar,setCorrectChar] = useState(missedWords);
 
   //Create dff Emojis
   const dff_emojis = word_to_find.length > 5 ? "🫥" : "😊";
@@ -55,14 +55,23 @@ export default function WordTake() {
         return word_to_find.indexOf(chrOfPlayer) ?? ''
       }
     })
+    let newMissedWrods = ''
+    //Update results
+    arraysWithIndex.forEach((indexChar)=>{
+      if (!indexChar) return
 
-    const helperIndex = missedWords.length + 2
+      newMissedWrods = missedWords.split('').map((_,index)=>{
+        if (index == (indexChar - 1)) return word_to_find[indexChar]
+      }).join(' ')
+    })
+
+    console.log(newMissedWrods)
   },[input_player])
 
   return (
     <div className="flex justify-center items-center flex-col gap-3">
         <h2 className="text-4xl font-bold">
-         {first_char}{missedWords ?? "_"}{last_char}
+         {first_char}{saveCorrectChar ?? "_"}{last_char}
         </h2>
         <p className="text-3xl font-bold">
           Dificultad: {dff_emojis}
