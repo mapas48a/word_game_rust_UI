@@ -1,17 +1,16 @@
-pub fn validationstheinputs(rigthword:Vec<String>,inputword:Vec<String>) -> Vec<String> {
-  let mut new_array:Vec<String> = [].to_vec();
-  if inputword.len() > rigthword.len() {
-    return [].to_vec()
-  }
-  //Make Matriz
-  for ele in rigthword {
-    inputword.iter().for_each(|chr| {
-      if chr.to_string().to_lowercase() == ele.to_lowercase() {
-        return new_array.push(chr.to_string().to_lowercase());
-      }else {
-          return 
-      }
-    });
-  } 
-  return new_array
+use std::collections::HashSet;
+
+pub fn validationstheinputs(rigthword: Vec<String>, inputword: Vec<String>) -> Vec<String> {
+    if inputword.len() > rigthword.len() {
+        return vec![];
+    }
+    let right_set: HashSet<String> = rigthword.iter().map(|s| s.to_lowercase()).collect();
+    let mut result: Vec<String> = Vec::new();
+    for chr in &inputword {
+        let lower_chr = chr.to_lowercase();
+        if right_set.contains(&lower_chr) && !result.contains(&lower_chr) {
+            result.push(lower_chr);
+        }
+    }
+    result
 }

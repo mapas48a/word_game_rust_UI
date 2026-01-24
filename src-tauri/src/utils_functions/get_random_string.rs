@@ -15,10 +15,10 @@ pub fn get_random_string(array:[&str;10]) -> DataString
 
   let word_random:String = array[random_index].to_string();
   
-  let first_chr = word_random.chars().nth(0)
+  let first_chr: char = word_random.chars().nth(0)
   .expect("hubo un error al recuperar el primer caracter");
 
-  let last_chr = word_random.chars().nth(word_random.len() - 1)
+  let last_chr: char = word_random.chars().nth(word_random.len() - 1)
   .expect("hubo un error al recuperar el ultimo caracter");
 
   DataString {

@@ -9,7 +9,7 @@ function App() {
   const style_word = "p-2 text-white uppercase font-bold text-4xl";
 
   return (
-    <main className="flex flex-col justify-evenly items-center h-screen">
+    <main className="flex flex-col justify-evenly items-center h-screen bg-gray-400 text-white">
       <header>
         <h1 className="mt-20 flex gap-1 items-center text-3xl">
           <span className={`${style_word} bg-amber-500`}>

@@ -1,11 +1,14 @@
 
 import { invoke } from "@tauri-apps/api/core"
-import { Ref, use, useEffect, useRef, useState } from "react"
+import { Ref, useEffect, useRef, useState } from "react"
+import GuessedWord from "./GuessedWord"
+import { emojibydff } from "@/lib/utils";
 
 export default function WordTake() {
   const [word,setWord] = useState({word:'',first_char:'',last_char:''});
 
   const [input_player,setInput_player] = useState([])
+  const [isGuessed, setIsGuessed] = useState(false)
   const {word:word_to_find,first_char,last_char} = word;
 
   const refInput:Ref<HTMLInputElement> = useRef(null)
@@ -23,22 +26,24 @@ export default function WordTake() {
     }))
   }
 
-  useEffect(()=>{
-    obtainValue()
-  },[]);
+  useEffect(() => {
+    obtainValue();
+  }, []);
 
-  let missedWords = word_to_find.split('').map((char,index) =>{
-    if (char == word_to_find[0]) return
-    if (char == word_to_find[word_to_find.length - 1] && index == word_to_find.length - 1) return 
-    return "_"
-  }).join(' ');
+  useEffect(() => {
+    const middle = word_to_find.slice(1, -1).split('').map(() => '_').join(' ');
+    setCorrectChar(middle);
+    setIsGuessed(false);
+  }, [word_to_find]);
 
-  const [saveCorrectChar,setCorrectChar] = useState(missedWords);
+  let missedWords = word_to_find.slice(1, -1).split('').map(() => '_').join(' ');
+
+  const [saveCorrectChar, setCorrectChar] = useState(missedWords);
 
   //Create dff Emojis
-  const dff_emojis = word_to_find.length > 5 ? "🫥" : "😊";
+  const dff_emojis = emojibydff(word_to_find)
 
-  const findName = (e:React.MouseEvent<HTMLButtonElement>) => {
+  const findName = () => {
     //TODO: Destructura las palabras del jugador para comparar a nivel de caracter
     //TODO:Comparar arrays
 
@@ -48,30 +53,33 @@ export default function WordTake() {
     validationsWords(word_into_Array,userinput_into_Array)
   }
 
-  useEffect(()=>{
-    
-    const arraysWithIndex = input_player.map((chrOfPlayer) =>{
-      if (chrOfPlayer) {
-        return word_to_find.indexOf(chrOfPlayer) ?? ''
+  useEffect(() => {
+    if (!input_player.length) return;
+    const currentDisplay = saveCorrectChar.split(' ');
+    input_player.forEach((correctLetter: string) => {
+      for (let i = 1; i < word_to_find.length - 1; i++) {
+        if ((word_to_find[i] as string).toLowerCase() === correctLetter.toLowerCase() && currentDisplay[i - 1] === '_') {
+          currentDisplay[i - 1] = correctLetter;
+        }
       }
-    })
-    let newMissedWrods = ''
-    //Update results
-    arraysWithIndex.forEach((indexChar)=>{
-      if (!indexChar) return
+    });
+    const updated = currentDisplay.join(' ');
 
-      newMissedWrods = missedWords.split('').map((_,index)=>{
-        if (index == (indexChar - 1)) return word_to_find[indexChar]
-      }).join(' ')
-    })
+    setCorrectChar(updated);
+    if (currentDisplay.every(c => c !== '_')) {
+      console.log("Has adivinado la palabra!");
+      setIsGuessed(true);
+    }
+  }, [input_player, word_to_find]);
 
-    console.log(newMissedWrods)
-  },[input_player])
+  if (isGuessed) {
+    return <GuessedWord word={word_to_find} dff={dff_emojis} />;
+  }
 
   return (
     <div className="flex justify-center items-center flex-col gap-3">
         <h2 className="text-4xl font-bold">
-         {first_char}{saveCorrectChar ?? "_"}{last_char}
+          {first_char}{saveCorrectChar ?? "_"}{last_char}
         </h2>
         <p className="text-3xl font-bold">
           Dificultad: {dff_emojis}

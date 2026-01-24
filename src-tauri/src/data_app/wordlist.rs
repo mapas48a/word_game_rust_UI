@@ -8,6 +8,6 @@ pub const WORDLIST:[&str;10] = [
   "Propiedad",
   "Referencia",
   "Seguridad",
-  "Ejecución"
+  "Ejecucion"
 ];
 
