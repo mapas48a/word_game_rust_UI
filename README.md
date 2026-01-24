@@ -1,6 +1,6 @@
 # Word Game making with Tauri
 En mi proyecto pasado (mi primer proyecto de Rust) hice un juego
-en la terminal con la misma idea adivinar la palabra me amo el lenguaje.
+en la terminal con la misma idea adivinar la palabra me ame el lenguaje.
 
 ## [Rust](https://rust-lang.org/)
 
